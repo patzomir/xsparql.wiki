@@ -1,4 +1,4 @@
-## Datatypes
+# Datatypes
 * Guessing for URI (strings starting with http/ftp...etc.) is removed. The only xQuery values that will be converted to URI are those specifically enclosed in <>: 
   * As string:
 ```
