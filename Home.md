@@ -42,7 +42,7 @@ You need to select the node itself and not its string/text($node/text()).
   * You can override the xml:lang using the above syntax:
     * XSPARQL: `foaf:s1 foaf:p1 {$parent/ContentDate}@{"bg"}.}`
 * Base URI is carried to RDF: 
-`declare base-uri "http://wtf.org#";`
+`declare base-uri "http://example.org#";`
 
 ## Other advices
 
