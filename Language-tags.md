@@ -11,4 +11,5 @@ You need to select the node itself and not its string/text($node/text()).
   * XSPARQL: `foaf:s1 foaf:p1 {$parent/ContentDate}@{"bg"}.}`
 # Base URI is carried to RDF: 
 The current syntax for inserting a base URI is as follows:
+
 `declare base-uri "http://example.org#";`
