@@ -89,8 +89,8 @@ declare function local:rdf_analysis ($url as xs:string) {
     }
 };
 ```
-## Bugs
 
+## Bugs
 * Parser gets screwed on text content that looks remotely like URL
 This very simple query
   `let $x := <id>zebi:col2</id> return $x`
