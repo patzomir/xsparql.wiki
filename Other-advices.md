@@ -1,6 +1,6 @@
-## Other advices
+# XSPARQL evaluates only the first sparql/xQuery query
 
-* XSPARQL evaluates only the first sparql/xQuery query e.g.:
+Example:
 ```
 let $check := xs:gYearMonth("2016-12")
 let $en := "en"
@@ -24,7 +24,8 @@ construct {foaf:dfd foaf:fdsf {$check}@{$en}.
            foaf:s1 foaf:p1 "o1"@{"en"}.}
 ```
 outputs: `2016-12`
-* When writing function to construct triples, the first command should be let/for e.g.:
+# Construct in function
+When writing function to construct triples, the first command should be let/for e.g.:
 
 this trows error:
 ```
