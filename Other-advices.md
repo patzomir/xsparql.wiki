@@ -44,3 +44,17 @@ declare function local:rdf_analysis ($url as xs:string) {
     }
 };
 ```
+# Builtin Namespaces
+The extension functions namespace is `xsparql:` (eg see [getRDBTables](https://github.com/semantalytics/xsparql/blob/master/xsparql-evaluator/src/main/java/org/sourceforge/xsparql/xquery/saxon/getRDBTablesExtFunction.java#L75))
+```sparql
+prefix xsparql: <http://xsparql.deri.org/demo/xquery/sparql-functions.xquery>
+```
+It is predefined, so doesn't need to be declared (eg see [dm.xsparql](https://github.com/semantalytics/xsparql/blob/master/xsparql-evaluator/src/main/resources/rdb2rdf/dm.xsparql)).
+
+Note that [sparql-functions.xquery](https://github.com/semantalytics/xsparql/tree/master/xsparql-rewriter/src/main/resources/xquery/sparql-functions.xquery) refers to the  extension namespace as `xsparql:`
+```xquery
+module namespace  sparql = "http://xsparql.deri.org/demo/xquery/sparql-functions.xquery" ;
+module namespace_xsparql = "http://xsparql.deri.org/demo/xquery/xsparql.xquery";
+```
+Don't use functions from the internal namespace `_xsparql`
+
