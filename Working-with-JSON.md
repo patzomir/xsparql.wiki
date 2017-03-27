@@ -41,7 +41,6 @@ Compare the JSON at https://api.opencorporates.com/companies/nl/17087985 (saved 
               "opencorporates_url": "https://opencorporates.com/data/2457731"
             }
           }
-Working with JSON
         ],
         "total_count": 2,
         "url": "https://opencorporates.com/companies/nl/17087985/data"
