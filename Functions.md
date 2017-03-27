@@ -14,3 +14,71 @@ Functions:
 `$pos` is the current iteration
 - `_xsparql:deleteScopedDataset($id)`: delete a scoped dataset
 - `xsparql:scopedDatasetPopResults($id)`: delete the last results from the stack
+
+TODO:
+* [doPostQueryExtFunction] - 
+* [scopedDatasetPopResultsExtFunction]
+* [createNamedGraphExtFunction]
+* [deleteNamedGraphExtFunction]
+* [sparqlQueryTDBExtFunction]
+* [createScopedDatasetExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/createScopedDatasetExtFunction.html)
+* [deleteScopedDatasetExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/deleteScopedDatasetExtFunction.html)
+* [getRDBTableAttributesExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/getRDBTableAttributesExtFunction.html)
+* [getRDBTablesExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/getRDBTablesExtFunction.html)
+* [jsonDocExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/jsonDocExtFunction.html)
+* [scopedDatasetPopResultsExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/scopedDatasetPopResultsExtFunction.html)
+* [sparqlQueryExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/sparqlQueryExtFunction.html)
+* [sparqlScopedDatasetExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/sparqlScopedDatasetExtFunction.html)
+* [sqlQueryExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/sqlQueryExtFunction.html)
+* [turtleGraphToURIExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/turtleGraphToURIExtFunction.html)
+* [xqueryEvaluatorSaxon](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/xqueryEvaluatorSaxon.html)
+
+#### Skolemisation Functions
+These replace blank nodes to a URL using a specific prefix, to guarantee sameness between datasets. See [Skolemisation](https://en.wikipedia.org/wiki/Skolem_normal_form) in Wikipedia. They leave other terms unmolested.
+- `xsparql:skolem($term,$prefix)`: skolemize a term using the provided prefix
+- `xsparql:skolem($term)`: skolemise a term using default prefix http://xsparql.deri.org/skolem#
+- `xsparql:skolemise($terms)`: skolemise sequence of terms
+- `xsparql:skolemiseGraph($graph,$prefix)`: skolemise all blank nodes in a graph using the provided prefix
+- `xsparql:skolemiseGraph($graph)`: skolemise all blank nodes in a graph using default prefix http://xsparql.deri.org/skolem#
+
+## Functions Implemented in XQuery
+https://github.com/semantalytics/xsparql/tree/master/xsparql-rewriter/src/main/resources/xquery/sparql-functions.xquery
+
+### Term Accessors
+- `xsparql:isBlank($term)`
+- `xsparql:isIRI($term)`
+- `xsparql:isLiteral($term)`
+- `xsparql:bound($term)`
+- `xsparql:datatype($term)`
+- `xsparql:lang($term)`
+
+Examples:
+- [test_datatype_lang.xsparql](https://aic.ai.wu.ac.at/~polleres/20140826xsparql_st.etienne/xsparql/test_datatype_lang.xsparql)
+```xquery
+{fn:concat($o," : ",xsparql:datatype($o)," : ",xsparql:lang($o)) }
+```
+- [query1_json-ld.xsparql](https://aic.ai.wu.ac.at/~polleres/20140826xsparql_st.etienne/xsparql/query1_json-ld.xsparql)
+
+### Create RDF Terms
+- `xsparql:createURI($uri)`: creates URI from string
+- `xsparql:createBNode($name)`: creates blank node using provided string name
+- `xsparql:createLiteral($str)`: creates plain-text literal.
+Is it equivalent to one with datatype `xsd:string` as per RDF 1.1?
+- `xsparql:createLiteral($str,$lang,$datatype)`: creates literal with given value, lang and datatype.
+Allows both lang and datatype but shouldn't.
+- `xsparql:createTerm($item)`: creates RDF term, guessing the type from the form of input:
+literal if it has XML type `xs:integer` (but that's not carried over to the datatype),
+blank node if it matches `_:\w+`,
+URI if it has XML type `xs:anyURI`,
+URI if it starts with one of 4-5 fixed schemes (see bug https://github.com/semantalytics/xsparql/issues/4),
+literal otherwise
+- `xsparql:createTerm($item,$lang,$datatype)`: creates RDF term, guessing the type from the form of input.
+If blank node or URI is guessed, the lang and datatype are ignored.
+
+### keepRDFTerms
+
+From [test_datatype_lang.xsparql](https://aic.ai.wu.ac.at/~polleres/20140826xsparql_st.etienne/xsparql/test_datatype_lang.xsparql):
+```xquery
+declare option xsparql:keepRDFTerms "true";
+```
+This was [added on 2014-09-08](https://sourceforge.net/p/xsparql/code/512/#diff-8) but is [now removed](https://github.com/semantalytics/xsparql/blob/b04541a551287102b1fc05aa103b76776f4965b7/xsparql-rewriter/src/main/antlr3/org/sourceforge/xsparql/rewriter/XSPARQLRewriter.g#L942). I tested the query and it returns fine, so I guess this is now always enabled
