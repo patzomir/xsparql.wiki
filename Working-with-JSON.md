@@ -100,10 +100,6 @@ This XSPARQL function is similar to the XQuery 3.1 standard [fn:json-doc()](http
 - XML: `fn:json-to-xml(fn:unparsed-text())`
 
 Peculiarities:
-- Using it with `https:` returns error. Luckily OpenCorporates still supports `http:` (though it's deprecated and will be discontinued)
-```
-FOUT1170: Cannot convert absolute URI to URL: unknown protocol: https
-```
 - Saxon 9.7.0.7 has a bug: all the forms above convert to XQuery map (that can't be serialized), but according to [the spec](https://www.w3.org/TR/xpath-functions-31/#json-to-xml-mapping), `fn:json-to-xml` should make XML. This is fixed in 9.7.0.14.
 - So we use a script like this [./test-json.xq]:
 ```xquery
