@@ -54,7 +54,7 @@ It is predefined, so doesn't need to be declared (eg see [dm.xsparql](https://gi
 Note that [sparql-functions.xquery](https://github.com/semantalytics/xsparql/tree/master/xsparql-rewriter/src/main/resources/xquery/sparql-functions.xquery) refers to the  extension namespace as `xsparql:`
 ```xquery
 module namespace  sparql = "http://xsparql.deri.org/demo/xquery/sparql-functions.xquery" ;
-module namespace_xsparql = "http://xsparql.deri.org/demo/xquery/xsparql.xquery";
+module namespace _xsparql = "http://xsparql.deri.org/demo/xquery/xsparql.xquery";
 ```
 Don't use functions from the internal namespace `_xsparql`
 
