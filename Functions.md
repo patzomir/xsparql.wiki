@@ -7,7 +7,7 @@ Motivating example from [S.Bichof's MS thesis](http://stefanbischof.at/masterthe
 - Extends the scope of a dataset over subqueries and allows blank node joins
 See corrected  p54 (76 of 207)
 
-Functions:
+xQuery callable Functions:
 - `xsparql:createScopedDataset($query,$id)`: evaluate a SPARQL query, storing the bindings to be reused later.
 - `xsparql:sparqlScopedDataset($query,$id,$joinVars,$pos)`: evaluate a SPARQL query, using previously stored dataset `$id`.
 `$joinVars`: comma-separated joining variables that will be put in the initial binding of `$query`
@@ -15,22 +15,70 @@ Functions:
 - `_xsparql:deleteScopedDataset($id)`: delete a scoped dataset
 - `xsparql:scopedDatasetPopResults($id)`: delete the last results from the stack
 
-TODO:
-* [doPostQueryExtFunction] - 
-* [scopedDatasetPopResultsExtFunction]
-* [createNamedGraphExtFunction]
-* [deleteNamedGraphExtFunction]
-* [sparqlQueryTDBExtFunction]
+SAXON Extension Functions Classes (bind Java functions to a xQuery ones):
+* doPostQueryExtFunction - Can execute SQL queries as sqlQuery(), not sure what is the difference.
+* scopedDatasetPopResultsExtFunction - delete the last results from the stack
+* createNamedGraphExtFunction
+* deleteNamedGraphExtFunction
+* sparqlQueryTDBExtFunction
 * [createScopedDatasetExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/createScopedDatasetExtFunction.html)
 * [deleteScopedDatasetExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/deleteScopedDatasetExtFunction.html)
-* [getRDBTableAttributesExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/getRDBTableAttributesExtFunction.html)
-* [getRDBTablesExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/getRDBTablesExtFunction.html)
-* [jsonDocExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/jsonDocExtFunction.html)
+* [getRDBTableAttributesExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/getRDBTableAttributesExtFunction.html) - receives the information about attributes from a specific table 
+```
+let $table := xsparql:getRDBTableAttributes("EMP")
+return $table
+```
+result:
+```xml
+<metadata>
+   <foreignKeys/>
+   <columns>
+      <column name="&#34;EMPNO&#34;" type="INT"/>
+      <column name="&#34;ENAME&#34;" type="VARCHAR"/>
+      <column name="&#34;JOB&#34;" type="VARCHAR"/>
+      <column name="&#34;DEPTNO&#34;" type="INT"/>
+   </columns>
+</metadata>
+```
+* [getRDBTablesExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/getRDBTablesExtFunction.html) - receives the names of all tables in the current db
+```
+let $tables := xsparql:getRDBTables()
+return $tables
+```
+result:
+```xml
+<relations>
+   <relation>EMP</relation>
+   <relation>test1</relation>
+</relations>
+```
+* [jsonDocExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/jsonDocExtFunction.html) - convert JSON to XML
 * [scopedDatasetPopResultsExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/scopedDatasetPopResultsExtFunction.html)
 * [sparqlQueryExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/sparqlQueryExtFunction.html)
 * [sparqlScopedDatasetExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/sparqlScopedDatasetExtFunction.html)
 * [sqlQueryExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/sqlQueryExtFunction.html)
-* [turtleGraphToURIExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/turtleGraphToURIExtFunction.html)
+```
+let $res := "
+       Select EMPNO
+            , ENAME
+            , JOB
+            , DEPTNO
+         from EMP
+       "
+
+for row $row from sqlQuery($res)
+return $row
+```
+result:
+```xml
+<result>
+   <SQLbinding type="INT" name="&#34;EMPNO&#34;">7369</SQLbinding>
+   <SQLbinding type="VARCHAR" name="&#34;ENAME&#34;">SMITH</SQLbinding>
+   <SQLbinding type="VARCHAR" name="&#34;JOB&#34;">CLERK</SQLbinding>
+   <SQLbinding type="INT" name="&#34;DEPTNO&#34;">10</SQLbinding>
+</result>
+```
+* [turtleGraphToURIExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/turtleGraphToURIExtFunction.html) - Saves temp graph to file
 * [xqueryEvaluatorSaxon](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/xqueryEvaluatorSaxon.html)
 
 #### Skolemisation Functions
