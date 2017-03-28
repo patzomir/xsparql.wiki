@@ -1,6 +1,3 @@
-## Functions Implemented in Java
-These have [saxon-specific](https://github.com/semantalytics/xsparql/tree/master/xsparql-evaluator/src/main/java/org/sourceforge/xsparql/xquery/saxon) bindings, so retargeting XSPARQL to another XQuery engine wouldn't be trivial.
-
 ### Working with Scoped Datasets
 Motivating example from [S.Bichof's MS thesis](http://stefanbischof.at/masterthesis/), p50 (72 of 207); also see [presentation](http://www.slideshare.net/stefanbischof/implementation-and-optimization-of-queries-in-xsparql):
 - Fixes unintended behavior of nested queries.
@@ -15,14 +12,21 @@ xQuery callable Functions:
 - `_xsparql:deleteScopedDataset($id)`: delete a scoped dataset
 - `xsparql:scopedDatasetPopResults($id)`: delete the last results from the stack
 
-SAXON Extension Functions Classes (bind Java functions to a xQuery ones):
-* doPostQueryExtFunction - Can execute SQL queries as sqlQuery(), not sure what is the difference.
+### SAXON Extension Functions Classes (bind Java functions to a xQuery ones):
+#### _xsparql Namespace ("http://xsparql.deri.org/demo/xquery/xsparql.xquery")
+* [createScopedDatasetExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/createScopedDatasetExtFunction.html) - binding for the createScopedDataset as above
+* [deleteScopedDatasetExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/deleteScopedDatasetExtFunction.html) - binding for the deleteScopedDataset
 * scopedDatasetPopResultsExtFunction - delete the last results from the stack
-* createNamedGraphExtFunction
-* deleteNamedGraphExtFunction
-* sparqlQueryTDBExtFunction
-* [createScopedDatasetExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/createScopedDatasetExtFunction.html)
-* [deleteScopedDatasetExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/deleteScopedDatasetExtFunction.html)
+* [sparqlQueryExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/sparqlQueryExtFunction.html) - binding for the sparqlQuery fucntion
+* [sparqlScopedDatasetExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/sparqlScopedDatasetExtFunction.html) - binding for the sparqlScopedDataset fucntion
+* [sqlQueryExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/sqlQueryExtFunction.html) - binding for the _sqlQuery fucntion
+* [turtleGraphToURIExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/turtleGraphToURIExtFunction.html) - Saves temp graph to file
+* [scopedDatasetPopResultsExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/scopedDatasetPopResultsExtFunction.html) - binding for the scopedDatasetPopResults fucntion
+* doPostQueryExtFunction - Can execute SQL queries as sqlQuery(), not sure what is the difference.
+* createNamedGraphExtFunction - binds the createNamedGraph function 
+* deleteNamedGraphExtFunction - binds the deleteNamedGraph function 
+* sparqlQueryTDBExtFunction - binds the _sparqlQueryTDB function
+#### xsparql Namespace ("http://xsparql.deri.org/demo/xquery/sparql-functions.xquery")
 * [getRDBTableAttributesExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/getRDBTableAttributesExtFunction.html) - receives the information about attributes from a specific table 
 ```
 let $table := xsparql:getRDBTableAttributes("EMP")
@@ -53,10 +57,7 @@ result:
 </relations>
 ```
 * [jsonDocExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/jsonDocExtFunction.html) - convert JSON to XML
-* [scopedDatasetPopResultsExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/scopedDatasetPopResultsExtFunction.html)
-* [sparqlQueryExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/sparqlQueryExtFunction.html)
-* [sparqlScopedDatasetExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/sparqlScopedDatasetExtFunction.html)
-* [sqlQueryExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/sqlQueryExtFunction.html)
+* sqlQuery
 ```
 let $res := "
        Select EMPNO
@@ -78,10 +79,10 @@ result:
    <SQLbinding type="INT" name="&#34;DEPTNO&#34;">10</SQLbinding>
 </result>
 ```
-* [turtleGraphToURIExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/turtleGraphToURIExtFunction.html) - Saves temp graph to file
-* [xqueryEvaluatorSaxon](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/xqueryEvaluatorSaxon.html)
+#### No namespace
+* [xqueryEvaluatorSaxon](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/xqueryEvaluatorSaxon.html) - registers the Saxon extention functions
 
-#### Skolemisation Functions
+### Skolemisation Functions
 These replace blank nodes to a URL using a specific prefix, to guarantee sameness between datasets. See [Skolemisation](https://en.wikipedia.org/wiki/Skolem_normal_form) in Wikipedia. They leave other terms unmolested.
 - `xsparql:skolem($term,$prefix)`: skolemize a term using the provided prefix
 - `xsparql:skolem($term)`: skolemise a term using default prefix http://xsparql.deri.org/skolem#
