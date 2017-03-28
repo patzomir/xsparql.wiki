@@ -3,7 +3,6 @@
 - null objects are represented with attribute `null="true"`
 - empty arrays are represented with an empty element
 - non-empty arrays contain `<arrayElement>` for each array item
-- TODO: does `<array>` appear anywhere?
 
 #### JSON Example
 Compare the JSON at https://api.opencorporates.com/companies/nl/17087985 (saved as [TODO/test-json.json]; we replaced \/ with / for readability, and sorted the keys for easier comparison with XML):
