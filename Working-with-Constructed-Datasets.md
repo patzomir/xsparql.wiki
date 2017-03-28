@@ -3,7 +3,7 @@ Purpose: create temporary data source (intermediary RDF graph), then use in the 
 - Query aggregated data using XQuery's built-in functions.
 - Manually optimize queries by preselecting relevant parts of a data source.
 
-Simple example from the above MS thesis, p48 (70 of 205); a complete example at the next page:
+Simple example from the [MS thesis](http://stefanbischof.at/masterthesis/thesis), p48 (70 of 205); a complete example at the next page:
 ```xquery
 let $tempGraph := ... construct { ... }
 for *
