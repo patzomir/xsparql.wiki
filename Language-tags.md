@@ -17,7 +17,4 @@ There are 2 ways to add language tag to a literal:
   * XML: `<ContentDate xml:lang="en">2016-11-21T02:54:53.885Z</ContentDate>`
   * XSPARQL: `foaf:s1 foaf:p1 {$parent/ContentDate/text()}.}`
   * Output: `foaf:s1  foaf:p1  "2016-11-21T02:54:53.885Z" .`
-# Base URI is carried to RDF
-The current syntax for inserting a base URI is as follows:
 
-`declare base-uri "http://example.org#";`
