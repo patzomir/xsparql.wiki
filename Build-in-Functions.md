@@ -12,7 +12,7 @@ xQuery callable Functions:
 - `_xsparql:deleteScopedDataset($id)`: delete a scoped dataset
 - `xsparql:scopedDatasetPopResults($id)`: delete the last results from the stack
 
-### SAXON Extension Functions Classes:
+### SAXON Extension Functions Classes
 The classes bind Java functions to xQuery ones
 #### _xsparql Namespace ("http://xsparql.deri.org/demo/xquery/xsparql.xquery")
 * [createScopedDatasetExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/createScopedDatasetExtFunction.html) - binding for the createScopedDataset as above
