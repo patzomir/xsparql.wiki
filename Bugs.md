@@ -100,7 +100,7 @@ java.lang.Exception: Errors for Parser. Translation aborted.
 #  Rewriter doesn't allow union xpaths 
 https://github.com/semantalytics/xsparql/issues/10
 
-This function
+This function causes an error
 ```
 declare function local:rdf_outcome_small ($url as xs:string, $study) {
   if (not(fn:empty ($study/clinical_results/outcome_list))) then ()
