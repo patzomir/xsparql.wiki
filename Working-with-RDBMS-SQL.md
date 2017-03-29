@@ -72,32 +72,32 @@ Example: [dm.xsparql](https://github.com/semantalytics/xsparql/blob/master/xspar
 [SQLQuery(driver,dbServer,dbPort,database,instance,username,password)](https://github.com/semantalytics/xsparql/blob/master/xsparql-rewriter/src/main/java/org/sourceforge/xsparql/sql/SQLQuery.java#L96) 
 - `xsparql:getRDBTables()`: return all tables from the active RDBMS.
 relations/relation
-- `xsparql:getRDBTableAttributes($tableName)`
-foreignKeys/foreignKey
-*[@primaryKey]
-column[@name]
-
-foreignKeyElem[name= foreignKeyTable= foreignKeyAttribute=]
-
+- `xsparql:getRDBTableAttributes($tableName)` - returns all the information about a specified table
+```
+let $table := xsparql:getRDBTableAttributes("EMP")
+return $table
+```
+result:
+```xml
+<metadata>
+   <foreignKeys/>
+   <columns>
+      <column name="&#34;EMPNO&#34;" type="INT"/>
+      <column name="&#34;ENAME&#34;" type="VARCHAR"/>
+      <column name="&#34;JOB&#34;" type="VARCHAR"/>
+      <column name="&#34;DEPTNO&#34;" type="INT"/>
+   </columns>
+</metadata>
+```
 - getting RDBMS data
+These are different allowed syntaxes to query SQL data
 ```sql
 for row $row from $tableName return $row
 ```
+```
 for distinct row $row from $tableName return $row
-https://github.com/semantalytics/xsparql/blob/master/xsparql-evaluator/src/main/resources/rdb2rdf/r2rml.xsparql#L299
+```
+```
 for distinct row $row from sqlQuery($sql) return  $row
-
-[getResultsAsXMLString](https://github.com/semantalytics/xsparql/blob/master/xsparql-rewriter/src/main/java/org/sourceforge/xsparql/sql/SQLQuery.java#L211)
-in this format:
-```xml
-<sql>
-  <results>
-    <result>
-      <SQLbinding type="type1" name="col1">value1</SQLbinding>
-      ...
-      <SQLbinding type="typeN" name="colN">valueN</SQLbinding>
-    </result>
-  </results>
-</sql>
 ```
 - `xsparql:value($result,$column)`: get the value of a column from a SQL Result (single result, not a whole resultset)
