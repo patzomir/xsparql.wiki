@@ -11,7 +11,7 @@ In order to avoid this for the turtle output insert the following line in the be
 
 `declare option saxon:output "method=text";` 
 
-# Base URI is carried to RDF
+## Base URI is carried to RDF
 The current syntax for inserting a base URI is as follows:
 
 `declare base-uri "http://example.org#";`
