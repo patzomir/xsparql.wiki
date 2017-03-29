@@ -11,6 +11,10 @@ In order to avoid this for the turtle output insert the following line in the be
 
 `declare option saxon:output "method=text";` 
 
+# Base URI is carried to RDF
+The current syntax for inserting a base URI is as follows:
+
+`declare base-uri "http://example.org#";`
 
 
 The next line must be a XQuery command (eg "let" or "for .. in"), it cannot be a SPARQL command (eg "for .. from"). If necessary, use a fake "let".
