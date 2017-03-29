@@ -3,7 +3,7 @@
 ```
 java -Dfile.encoding=UTF-8 -jar xsparql-cli-jar-with-dependencies.jar [XSPARQL file] [variable="value"] [-f redirect output to file]
 ```
-* Don't forget to set the data-file encoding. XSPARQL will use your system locale encoding if left unspecified.
+* Don't forget to set the data-file encoding. XSPARQL will use your system locale encoding if left unspecified. If the file has different encoding than you system locale, than XSPAQL will not notify you. As a result in the output there will be broken characters ([Issue page](https://github.com/semantalytics/xsparql/issues/2))
 ## Needed when producing turtle
 By default, the XSPARQL implementation unnecessarily encodes XML special characters, namely URL delimiters < and >. 
 
