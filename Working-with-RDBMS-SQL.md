@@ -4,6 +4,16 @@ XSPARQL supports a few types of transformations from a SQL database:
 * Nesting SQL queries in XSPARQL ones
 
 Currently it supports `mysql`, `psql` (Postgres) and `sqlserver` (MS SQL Server). If you're using mysql, then you need to add the following command in the properties file `sql-mode="PIPES_AS_CONCAT,ANSI_QUOTES"`. Otherwise errors will be thrown.
+
+It is preferable to use properties file. Examples:
+* [mysql properties file](../../tree/master/mysql.properties)
+* [psql (Postgres) properties file](../../tree/master/psql.properties) 
+* [sqlserver (MS SQL Server) properties file](../../tree/master/sqlserver.properties)
+
+The syntax for running the jar with these properties is:
+
+`java -jar xsparql-cli-jar-with-dependencies.jar --dbConfig [properties file] [XSPARQL query]` 
+
 References:
 * [Implementation report](https://www.w3.org/2001/sw/rdb2rdf/implementation-report/)
 * [rdb2rdf-reports](../../tree/master/doc/xsparql-rdb2rdf-reports)
