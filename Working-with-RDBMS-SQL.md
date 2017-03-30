@@ -5,7 +5,7 @@ XSPARQL supports a few types of transformations from a SQL database:
 
 Currently it supports `mysql`, `psql` (Postgres) and `sqlserver` (MS SQL Server). If you're using mysql, then you need to add the following command in the properties file `sql-mode="PIPES_AS_CONCAT,ANSI_QUOTES"`. Otherwise errors will be thrown.
 
-It is preferable to use properties file. Examples:
+It is preferable to use properties file for the connection. Examples:
 * [mysql properties file](../../tree/master/mysql.properties)
 * [psql (Postgres) properties file](../../tree/master/psql.properties) 
 * [sqlserver (MS SQL Server) properties file](../../tree/master/sqlserver.properties)
