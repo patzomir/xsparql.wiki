@@ -15,20 +15,20 @@ xQuery callable Functions:
 ### SAXON Extension Functions Classes
 The classes bind Java functions to xQuery ones
 #### _xsparql Namespace ("http://xsparql.deri.org/demo/xquery/xsparql.xquery")
-* [createScopedDatasetExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/createScopedDatasetExtFunction.html) - binding for the createScopedDataset as above
-* [deleteScopedDatasetExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/deleteScopedDatasetExtFunction.html) - binding for the deleteScopedDataset
+* [createScopedDatasetExtFunction](../../tree/master/xsparql-evaluator/src/main/java/org/sourceforge/xsparql/xquery/saxon/createScopedDatasetExtFunction.java) - binding for the createScopedDataset as above
+* [deleteScopedDatasetExtFunction](../../tree/master/xsparql-evaluator/src/main/java/org/sourceforge/xsparql/xquery/saxon/deleteScopedDatasetExtFunction.java) - binding for the deleteScopedDataset
 * scopedDatasetPopResultsExtFunction - delete the last results from the stack
-* [sparqlQueryExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/sparqlQueryExtFunction.html) - binding for the sparqlQuery function
-* [sparqlScopedDatasetExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/sparqlScopedDatasetExtFunction.html) - binding for the sparqlScopedDataset function
-* [sqlQueryExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/sqlQueryExtFunction.html) - binding for the _sqlQuery function
-* [turtleGraphToURIExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/turtleGraphToURIExtFunction.html) - Saves temp graph to file
-* [scopedDatasetPopResultsExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/scopedDatasetPopResultsExtFunction.html) - binding for the scopedDatasetPopResults function
+* [sparqlQueryExtFunction](../../tree/master/xsparql-evaluator/src/main/java/org/sourceforge/xsparql/xquery/saxon/sparqlQueryExtFunction.java) - binding for the sparqlQuery function
+* [sparqlScopedDatasetExtFunction](../../tree/master/xsparql-evaluator/src/main/java/org/sourceforge/xsparql/xquery/saxon/sparqlScopedDatasetExtFunction.java) - binding for the sparqlScopedDataset function
+* [sqlQueryExtFunction](../../tree/master/xsparql-evaluator/src/main/java/org/sourceforge/xsparql/xquery/saxon/sqlQueryExtFunction.java) - binding for the _sqlQuery function
+* [turtleGraphToURIExtFunction](../../tree/master/xsparql-evaluator/src/main/java/org/sourceforge/xsparql/xquery/saxon/turtleGraphToURIExtFunction.java) - Saves temp graph to file
+* [scopedDatasetPopResultsExtFunction](../../tree/master/xsparql-evaluator/src/main/java/org/sourceforge/xsparql/xquery/saxon/scopedDatasetPopResultsExtFunction.java) - binding for the scopedDatasetPopResults function
 * doPostQueryExtFunction - Can execute SQL queries as sqlQuery(), not sure what is the difference.
 * createNamedGraphExtFunction - binding for the createNamedGraph function 
 * deleteNamedGraphExtFunction - binding for the deleteNamedGraph function 
 * sparqlQueryTDBExtFunction - binding for the _sparqlQueryTDB function
 #### xsparql Namespace ("http://xsparql.deri.org/demo/xquery/sparql-functions.xquery")
-* [getRDBTableAttributesExtFunction](http://javadox.com/org.sourceforge.xsparql/xsparql-evaluator/20140722/org/sourceforge/xsparql/xquery/saxon/getRDBTableAttributesExtFunction.html) - receives the information about attributes from a specific table 
+* [getRDBTableAttributesExtFunction](../../tree/master/xsparql-evaluator/src/main/java/org/sourceforge/xsparql/xquery/saxon/getRDBTableAttributesExtFunction.java) - receives the information about attributes from a specific table 
 ```
 let $table := xsparql:getRDBTableAttributes("EMP")
 return $table
