@@ -25,7 +25,7 @@ output: `foaf:sdsa  foaf:analysis  "2016-12"^^xs:gYearMonth .`
   * XML: `<Name xml:lang="en">patzo</Name>`
   * XSPARQL: `foaf:s1 foaf:p1 {$parent/Name}.}` - Note that we select the whole node
   * Output: `foaf:s1  foaf:p1  "patzo"@en .`
-* You can override the xml:lang using the above syntax:
+* You can override the xml:lang:
   * XSPARQL: `foaf:s1 foaf:p1 {$parent/Name}@{"bg-latn"}.}`
 ## In case this is not desired select the text and not the node itself
 * Example (You probably don't want your dates to have language)
